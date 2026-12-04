@@ -57,9 +57,22 @@ CI: [`.github/workflows/tests.yml`](./.github/workflows/tests.yml) installs Godo
 
 Crash site → grab food on the path → cross the wooden bridge → **detour around the rock choke** (or tank the beast) → blue exit marker north.
 
+## Play in the browser
+
+Free static demo (no accounts, no API tokens):
+
+**https://the-land-unclocked.pages.dev/play/**
+
+Re-export after gameplay changes (Godot 4.3+ with web export templates):
+
+```bash
+godot --headless --import --quit || true
+godot --headless --export-release "Web" "site/play/index.html"
+```
+
 ## Marketing site
 
-Static Cloudflare Pages landing page: [`site/`](./site/).
+Static Cloudflare Pages landing page: [`site/`](./site/) (marketing at `/`, playable build at `/play/`).
 
 Connect Pages project **`the-land-unclocked`** to this repo with:
 - **Build command:** _(none)_
@@ -77,7 +90,8 @@ tests/           GUT unit + product-intent tests
 addons/gut/      GUT 9.4.0 test runner
 assets/sprites/  placeholder PNGs
 assets/brand/    locked plateau emblem (title/splash + window icon)
-site/            Cloudflare Pages marketing landing
+site/            Cloudflare Pages root (marketing + play/)
+site/play/       Godot 4 single-threaded HTML5 export
 docs/            deploy notes
 ```
 

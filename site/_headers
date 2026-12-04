@@ -1,0 +1,7 @@
+# Cloudflare Pages headers for Stage 1 Godot web export (single-threaded).
+# /play/index.wasm and /play/index.js are served via site/_worker.js, which
+# decompresses the pre-gzipped assets stored in the deployment.
+
+/play/*.pck
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=3600
