@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://main_slice"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://world_map_slice" path="res://scenes/world.tscn" id="2_world"]
+[ext_resource type="PackedScene" uid="uid://hud_slice" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/party_controller.gd" id="4_party"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="World" parent="." instance=ExtResource("2_world")]
+
+[node name="Pickups" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Hazards" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Party" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("4_party")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+zoom = Vector2(1.35, 1.35)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="Backdrop" type="Polygon2D" parent="."]
+z_index = -100
+color = Color(0.18, 0.22, 0.2, 1)
+polygon = PackedVector2Array(-2000, -2000, 2000, -2000, 2000, 2000, -2000, 2000)

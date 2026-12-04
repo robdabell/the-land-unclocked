@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://world_map_slice"]
+
+[ext_resource type="Script" path="res://scripts/world_map.gd" id="1_script"]
+
+[node name="World" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_script")
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
