@@ -22,6 +22,28 @@ Original commercial assets and exact maps are **not** used or copied.
 2. In Godot: **Import** → select this folder’s `project.godot` → **Import & Edit**.
 3. Press **F5** (Run Project). Main scene is `scenes/main.tscn`.
 
+## Tests (GUT, headless)
+
+Unit + product-intent tests live under [`tests/`](./tests/) and use **[GUT](https://github.com/bitwes/Gut) 9.4.0** (Godot 4.3).
+
+### Run locally (headless)
+
+```bash
+# From the repo root, with Godot 4.3+ on PATH as `godot`:
+godot --headless --import --quit || true
+godot --headless -s addons/gut/gut_cmdln.gd \
+  -gdir=res://tests -ginclude_subdirs -gexit -glog=1
+```
+
+Or open the project in the editor and use the **GUT** bottom panel → **Run All**.
+
+| Suite | Path | Covers |
+| --- | --- | --- |
+| Unit | `tests/unit/` | Iso helpers, GameState hunger/health/day/flags, walkability |
+| Product intent | `tests/product/` | Happy path, party switch, hazard/detour, exit gate, hunger/food, splash dismiss |
+
+CI: [`.github/workflows/tests.yml`](./.github/workflows/tests.yml) installs Godot 4.3 on Ubuntu and runs the same command (skips cleanly if the Godot download/setup step fails).
+
 ### Controls
 
 | Input | Action |
@@ -51,6 +73,8 @@ See [`docs/cloudflare-deploy.md`](./docs/cloudflare-deploy.md).
 project.godot
 scenes/          main, world, party member, food, hazard, hud, splash
 scripts/         gameplay (GDScript)
+tests/           GUT unit + product-intent tests
+addons/gut/      GUT 9.4.0 test runner
 assets/sprites/  placeholder PNGs
 assets/brand/    locked plateau emblem (title/splash + window icon)
 site/            Cloudflare Pages marketing landing

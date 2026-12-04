@@ -22,6 +22,17 @@ func _ready() -> void:
 	_reset_party()
 
 
+## Full run reset (tests / future restart). Restores party and objective flags.
+func reset_run() -> void:
+	day = 1
+	food_collected = 0
+	bridge_crossed = false
+	hazard_encountered = false
+	slice_complete = false
+	last_message = "Crash site. Gather the party and head up-canyon."
+	_reset_party()
+
+
 func _reset_party() -> void:
 	party = [
 		{"id": "mira", "display_name": "Mira", "role": "Pilot", "health": 100.0, "hunger": 70.0, "max_health": 100.0, "max_hunger": 100.0},
