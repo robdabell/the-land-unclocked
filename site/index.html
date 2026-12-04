@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Land Unclocked</title>
+  <meta name="description" content="Time forgot this plateau. Your party won’t. A serious isometric lost-world expedition — crash-land four explorers where daylight, rations, and trust still cost every mile." />
+  <meta property="og:title" content="The Land Unclocked" />
+  <meta property="og:description" content="Time forgot this plateau. Your party won’t." />
+  <meta property="og:image" content="assets/logo-plateau-emblem.jpg" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-plateau-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="fog fog-a"></div>
+    <div class="fog fog-b"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <header class="site-header">
+    <p class="site-mark" aria-label="The Land Unclocked">TLU</p>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-brand">
+      <div class="hero-stage">
+        <img
+          class="hero-emblem"
+          src="assets/logo-plateau-emblem.jpg"
+          width="1024"
+          height="1024"
+          alt="The Land Unclocked — misted plateau pierced by a glowing clock needle"
+        />
+        <h1 id="hero-brand" class="visually-hidden">The Land Unclocked</h1>
+        <p class="hero-tagline reveal" style="--delay: 0.15s">
+          Time forgot this plateau. Your party won’t.
+        </p>
+        <p class="hero-support reveal" style="--delay: 0.35s">
+          Crash-land four explorers on a ridge where the clock no longer keeps score — then keep them fed, intact, and moving.
+        </p>
+        <div class="hero-cta reveal" style="--delay: 0.55s">
+          <a class="btn btn-primary" href="#wishlist" id="cta-wishlist">Wishlist</a>
+          <button type="button" class="btn btn-ghost" id="cta-demo" disabled aria-disabled="true">
+            Play demo soon
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band expedition" aria-labelledby="expedition-heading">
+      <div class="band-inner">
+        <p class="eyebrow">Expedition</p>
+        <h2 id="expedition-heading">Serious archaeology-survival in a world that stopped keeping time.</h2>
+        <p class="band-copy">
+          Dinosaurs and tribes are hazards in a hostile ecology — not mascots. Every mile costs food, daylight, and trust. Rest too long and the dusk closes in; rush the ridge and the party breaks.
+        </p>
+      </div>
+    </section>
+
+    <section class="band traverse" aria-labelledby="traverse-heading">
+      <div class="band-inner">
+        <p class="eyebrow">Traverse</p>
+        <h2 id="traverse-heading">Four explorers. One plateau that refuses the clock.</h2>
+        <p class="band-copy">
+          Lead one, the rest follow. Switch under pressure. Survey the canyon, ration the shared store, and choose the path before the daylight icon dims to dusk.
+        </p>
+        <ul class="journal" aria-label="Field notes">
+          <li><span class="mono">01</span> Crash site — wreck, sand, shared rations</li>
+          <li><span class="mono">02</span> Bridge over chasm — daylight still ticking</li>
+          <li><span class="mono">03</span> Ridge hazard — detour or take the hit</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band wishlist" id="wishlist" aria-labelledby="wishlist-heading">
+      <div class="band-inner">
+        <p class="eyebrow">Coming soon</p>
+        <h2 id="wishlist-heading">The demo is not live yet.</h2>
+        <p class="band-copy">
+          A Godot 4 vertical slice is in progress. Leave a note that you want the build — no fake store links, no placeholder itch URL.
+        </p>
+        <form class="notify" id="notify-form" novalidate>
+          <label class="visually-hidden" for="notify-email">Email</label>
+          <input
+            id="notify-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="your@email.com"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Notify me</button>
+        </form>
+        <p class="form-note" id="notify-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">The Land Unclocked</p>
+    <p class="footer-meta">Inspired remake · Godot 4 · Original art &amp; names · Not affiliated with Ocean Software</p>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

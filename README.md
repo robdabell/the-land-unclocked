@@ -2,6 +2,8 @@
 
 Feel-faithful **inspired remake** of a classic isometric lost-world expedition fantasy — new names, art, and canyon layout. **Stage 1 vertical slice** in **Godot 4.3+** (GDScript).
 
+Repo: [`robdabell/the-land-unclocked`](https://github.com/robdabell/the-land-unclocked)
+
 Original commercial assets and exact maps are **not** used or copied.
 
 ## What this slice includes
@@ -33,6 +35,16 @@ Original commercial assets and exact maps are **not** used or copied.
 
 Crash site → grab food on the path → cross the wooden bridge → **detour around the rock choke** (or tank the beast) → blue exit marker north.
 
+## Marketing site
+
+Static Cloudflare Pages landing page: [`site/`](./site/).
+
+Connect Pages project **`the-land-unclocked`** to this repo with:
+- **Build command:** _(none)_
+- **Output directory:** `site`
+
+See [`docs/cloudflare-deploy.md`](./docs/cloudflare-deploy.md).
+
 ## Project layout
 
 ```
@@ -41,6 +53,8 @@ scenes/          main, world, party member, food, hazard, hud, splash
 scripts/         gameplay (GDScript)
 assets/sprites/  placeholder PNGs
 assets/brand/    locked plateau emblem (title/splash + window icon)
+site/            Cloudflare Pages marketing landing
+docs/            deploy notes
 ```
 
 ## Run limitations
