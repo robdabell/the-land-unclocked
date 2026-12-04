@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gut:
+    name: GUT (Godot headless)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Godot 4.3
+        id: setup_godot
+        continue-on-error: true
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+          include-templates: false
+
+      - name: Skip notice when Godot unavailable
+        if: steps.setup_godot.outcome != 'success'
+        run: |
+          echo "::notice::Godot headless setup failed or unavailable — skipping GUT run."
+          echo "Skipping cleanly (Stage 1 CI should not hard-fail the repo if Godot cannot be installed)."
+
+      - name: Import project
+        if: steps.setup_godot.outcome == 'success'
+        run: |
+          # First pass generates .godot; second ensures GUT class_names are registered.
+          godot --headless --import --quit || true
+          godot --headless --import --quit || true
+
+      - name: Run GUT tests
+        if: steps.setup_godot.outcome == 'success'
+        run: |
+          godot --headless -s addons/gut/gut_cmdln.gd \
+            -gdir=res://tests \
+            -ginclude_subdirs \
+            -gexit \
+            -glog=1
