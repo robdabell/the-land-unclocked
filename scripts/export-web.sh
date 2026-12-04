@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Export Stage 1 single-threaded HTML5 build into site/play/ (Pages-ready).
+# Export Stage 2 single-threaded HTML5 build into site/play/ (Pages-ready).
 # Pre-gzips wasm/js so uploads stay under Cloudflare Pages per-file limits.
 # site/_worker.js decompresses those payloads at the edge.
 set -euo pipefail

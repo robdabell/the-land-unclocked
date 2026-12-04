@@ -1,5 +1,5 @@
 /**
- * Pages Worker for Stage 1 playable demo.
+ * Pages Worker for Stage 2 playable demo.
  *
  * Godot's web engine wasm (~34MB) exceeds Cloudflare Pages' per-file upload
  * limit, so we store pre-gzipped payloads and decompress here. That lets the
