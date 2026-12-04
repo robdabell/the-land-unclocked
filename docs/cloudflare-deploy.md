@@ -17,7 +17,7 @@ Both trees should match: `index.html`, `styles.css`, `main.js`, `assets/logo-pla
 ### A. Git-connected (preferred)
 
 1. Cloudflare Dashboard → **Workers & Pages** → project **`the-land-unclocked`**
-2. Connect to GitHub repo **`robdabell/the-land-unlocked`**
+2. Connect to GitHub repo **`robdabell/the-land-unclocked`**
 3. Settings:
    - **Production branch:** `main` (or the PR branch for preview)
    - **Build command:** _(leave empty)_
