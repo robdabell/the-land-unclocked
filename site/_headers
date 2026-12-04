@@ -1,4 +1,4 @@
-# Cloudflare Pages headers for Stage 1 Godot web export (single-threaded).
+# Cloudflare Pages headers for Stage 2 Godot web export (single-threaded).
 # /play/index.wasm and /play/index.js are served via site/_worker.js, which
 # decompresses the pre-gzipped assets stored in the deployment.
 

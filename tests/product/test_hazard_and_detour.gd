@@ -1,5 +1,5 @@
 extends GutTest
-## Product intent: hazard contact costs health; rocky detour stays walkable.
+## Product intent: hazard contact costs health; swamp/ridge routes stay walkable.
 
 
 var _world: WorldMap
@@ -25,23 +25,13 @@ func test_hazard_contact_costs_health() -> void:
 		assert_lt(float(member["health"]), 100.0)
 
 
-func test_detour_path_is_walkable_around_choke() -> void:
-	# Left and right side paths flanking the rock choke / hazard lane.
-	var detour: Array[Vector2i] = [
-		Vector2i(1, 5),
-		Vector2i(2, 5),
-		Vector2i(3, 5),
-		Vector2i(9, 5),
-		Vector2i(10, 5),
-		Vector2i(11, 5),
-		Vector2i(2, 4),
-		Vector2i(3, 4),
-		Vector2i(8, 4),
-		Vector2i(9, 4),
-	]
-	for cell in detour:
-		assert_true(_world.is_walkable(cell), "detour %s must be walkable" % cell)
-
-	# Rocks in the choke are not a free pass.
-	assert_false(_world.is_walkable(Vector2i(4, 4)))
-	assert_false(_world.is_walkable(Vector2i(5, 4)))
+func test_swamp_and_ridge_routes_around_hazard() -> void:
+	## Swamp west of the hazard lane.
+	for cell in [Vector2i(2, 6), Vector2i(3, 6), Vector2i(4, 6), Vector2i(5, 6)]:
+		assert_true(_world.is_walkable(cell), "swamp route %s" % cell)
+	## Ridge path through/around hazard markers.
+	for cell in [Vector2i(13, 6), Vector2i(14, 6), Vector2i(15, 6)]:
+		assert_true(_world.is_walkable(cell), "ridge route %s" % cell)
+	## Rock choke cells are blocked.
+	assert_false(_world.is_walkable(Vector2i(8, 4)))
+	assert_false(_world.is_walkable(Vector2i(11, 4)))

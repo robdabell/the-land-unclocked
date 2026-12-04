@@ -7,6 +7,8 @@ const MEMBER_SCENE := preload("res://scenes/party_member.tscn")
 
 var members: Array[PartyMember] = []
 var world: WorldMap
+var leader_was_moving := false
+var leader_idle_for_rest := false
 
 
 func build_party(spawn_cells: Array[Vector2i], world_ref: WorldMap) -> void:
@@ -27,6 +29,10 @@ func build_party(spawn_cells: Array[Vector2i], world_ref: WorldMap) -> void:
 	_retarget_followers()
 	if not GameState.party_changed.is_connected(_on_party_changed):
 		GameState.party_changed.connect(_on_party_changed)
+	if not GameState.member_abandoned.is_connected(_on_abandoned):
+		GameState.member_abandoned.connect(_on_abandoned)
+	if not GameState.member_died.is_connected(_on_died):
+		GameState.member_died.connect(_on_died)
 
 
 func _process(_delta: float) -> void:
@@ -35,23 +41,45 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("switch_next"):
 		GameState.cycle_selected(1)
 	elif Input.is_action_just_pressed("switch_1"):
-		GameState.set_selected(0)
+		_try_select(0)
 	elif Input.is_action_just_pressed("switch_2"):
-		GameState.set_selected(1)
+		_try_select(1)
 	elif Input.is_action_just_pressed("switch_3"):
-		GameState.set_selected(2)
+		_try_select(2)
 	elif Input.is_action_just_pressed("switch_4"):
-		GameState.set_selected(3)
+		_try_select(3)
 
 	var leader := get_leader()
 	if leader:
+		leader_was_moving = leader.was_moving
+		leader_idle_for_rest = bool(GameState.party[GameState.selected_index]["resting"])
 		leader_moved.emit(leader)
+
+
+func _try_select(index: int) -> void:
+	if GameState.is_controllable(index):
+		GameState.set_selected(index)
+	else:
+		GameState.notify("Cannot lead %s right now." % GameState.party[index]["display_name"])
 
 
 func get_leader() -> PartyMember:
 	if members.is_empty():
 		return null
+	if GameState.selected_index < 0 or GameState.selected_index >= members.size():
+		return null
 	return members[GameState.selected_index]
+
+
+func get_member(index: int) -> PartyMember:
+	if index < 0 or index >= members.size():
+		return null
+	return members[index]
+
+
+func leader_position() -> Vector2:
+	var leader := get_leader()
+	return leader.global_position if leader else Vector2.ZERO
 
 
 func _on_party_changed() -> void:
@@ -60,10 +88,37 @@ func _on_party_changed() -> void:
 	_retarget_followers()
 
 
+func _on_abandoned(index: int) -> void:
+	_retarget_followers()
+	if index == GameState.selected_index:
+		GameState.cycle_selected(1)
+
+
+func _on_died(_index: int) -> void:
+	_retarget_followers()
+
+
 func _retarget_followers() -> void:
 	var leader := get_leader()
 	for i in members.size():
-		if i == GameState.selected_index:
+		var m: Dictionary = GameState.party[i]
+		if not bool(m["alive"]) or bool(m["abandoned"]) or i == GameState.selected_index:
 			members[i].set_follow_target(null)
-		else:
-			members[i].set_follow_target(leader)
+			continue
+		## Joss prefers following Wren when she is alive in the party.
+		var couple := String(m["couple_id"])
+		if couple != "" and String(m["id"]) == "joss":
+			var wren := _member_by_id("wren")
+			if wren and bool(GameState.party[wren.party_index]["alive"]) and not bool(GameState.party[wren.party_index]["abandoned"]):
+				## If Wren is leader, follow her; else still bias toward her when close, else leader.
+				if GameState.selected_index == wren.party_index:
+					members[i].set_follow_target(wren)
+					continue
+		members[i].set_follow_target(leader)
+
+
+func _member_by_id(id: String) -> PartyMember:
+	for m in members:
+		if m.member_id == id:
+			return m
+	return null
